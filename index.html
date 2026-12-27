@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LUMÉO — une sélection de pièces faciles à porter, au quotidien.">
+  <title>LUMÉO — Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">LIVRAISON EN POINT RELAIS INCLUSE EN FRANCE MÉTROPOLITAINE*</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="LUMÉO, accueil"><img src="assets/lumeo-logo.png" alt="LUMÉO" class="brand-logo"></a>
+    <nav><a href="#collection">La collection</a><a href="#about">Notre univers</a></nav>
+    <div class="header-actions">
+      <button class="cart-button" id="cartOpen" aria-label="Ouvrir le panier">Panier <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">L'ALLURE AU QUOTIDIEN</p>
+        <h1>Les essentiels,<br><em>tout simplement.</em></h1>
+        <p class="hero-text">Une sélection de pièces pensées pour accompagner vos journées, avec simplicité et douceur.</p>
+        <a class="dark-button" href="#collection">Découvrir la collection <span>↗</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Photo de présentation de la collection LUMÉO">
+        <div class="sun"></div><div class="arch arch-one"></div><div class="arch arch-two"></div>
+        <img class="hero-photo" src="assets/hero-photo.jpg" alt="Photo de la collection LUMÉO" onerror="this.hidden=true">
+        <div class="hero-caption">LUMÉO — COLLECTION</div>
+      </div>
+    </section>
+
+    <section class="collection section" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">SÉLECTION LUMÉO</p><h2>À découvrir</h2></div>
+        <p class="muted">Des pièces choisies pour vous.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="Tous">Tout voir</button>
+        <button class="filter" data-filter="Hauts">Hauts</button>
+        <button class="filter" data-filter="Bas">Bas</button>
+        <button class="filter" data-filter="Accessoires">Accessoires</button>
+      </div>
+      <form class="search-bar" id="productSearchForm" role="search" onsubmit="return false">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="productSearch" type="search" placeholder="Rechercher un vêtement, un sac, une montre…" aria-label="Rechercher un article" autocomplete="off">
+        <button id="clearSearch" class="search-clear" type="button" aria-label="Effacer la recherche" hidden>×</button>
+      </form>
+      <p class="search-status" id="searchStatus" aria-live="polite"></p>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-note" id="emptyNote" hidden>Aucun article dans cette catégorie pour le moment.</p>
+    </section>
+
+    <section class="brand-note" id="about">
+      <p class="eyebrow">L'ESPRIT LUMÉO</p>
+      <h2>Moins, mais mieux choisi.</h2>
+      <p>Une boutique indépendante, une sélection qui évolue et une expérience pensée avec attention.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><img src="assets/lumeo-logo.png" alt="LUMÉO" class="brand-logo"></a><p>© <span id="year"></span> LUMÉO · Tous droits réservés</p><a class="admin-secret-link" id="adminOpen" href="#admin">Espace privé</a><small>*Livraison incluse uniquement si elle est effectivement proposée et couverte dans le prix. Délais et conditions à préciser avant toute vente.</small></footer>
+
+  <div class="overlay" id="cartOverlay" hidden>
+    <aside class="drawer">
+      <div class="drawer-head"><h2>Votre panier</h2><button class="icon-button" id="cartClose" aria-label="Fermer">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-bottom"><div class="total-line"><span>Total estimatif</span><strong id="cartTotal">0,00 €</strong></div><p class="tiny">Les frais et modalités de livraison doivent être confirmés avant le paiement.</p><button class="dark-button full" id="checkoutBtn">Continuer</button><p class="tiny" id="checkoutMessage" aria-live="polite"></p></div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="admin-modal">
+      <button class="icon-button modal-x" id="adminClose" aria-label="Fermer">×</button>
+      <p class="eyebrow">ESPACE PRIVÉ — DÉMONSTRATION</p><h2>Administration</h2>
+      <p class="muted">Ajoutez et gérez les articles affichés dans la boutique sur cet appareil.</p>
+      <div id="adminLogin">
+        <label>Code administrateur (démo)<input id="adminPassword" type="password" placeholder="Code de démonstration"></label>
+        <button class="dark-button full" id="loginBtn">Accéder</button><p class="tiny">Code de démonstration : <strong>LUMEO2026</strong>. À remplacer par une authentification sécurisée côté serveur avant publication.</p>
+      </div>
+      <div id="adminPanel" hidden>
+        <form id="productForm" class="admin-form">
+          <label>Nom de l'article<input name="name" required maxlength="70" placeholder="Ex. Pull maille douce"></label>
+          <div class="two-fields"><label>Prix (€)<input name="price" type="number" min="0.01" step="0.01" required></label><label>Catégorie<select name="category"><option>Hauts</option><option>Bas</option><option>Accessoires</option></select></label></div>
+          <label>URL de la photo<input name="image" type="url" placeholder="https://…"></label>
+          <label>Description<textarea name="description" rows="2" maxlength="180" placeholder="Quelques mots sur l'article"></textarea></label>
+          <button class="dark-button full" type="submit">Ajouter l'article</button>
+        </form>
+        <h3>Articles en ligne</h3><div id="adminProducts" class="admin-products"></div>
+        <button class="text-button logout" id="logoutBtn">Se déconnecter</button>
+      </div>
+    </section>
+  </div>
+
+
+  <div class="product-modal-backdrop" id="productModal" hidden role="dialog" aria-modal="true" aria-labelledby="productModalName">
+    <section class="product-modal">
+      <button class="icon-button product-modal-close" id="productModalClose" aria-label="Fermer">×</button>
+      <div class="product-modal-media" id="productModalMedia"></div>
+      <div class="product-modal-info"><p class="eyebrow">DÉTAIL DE L'ARTICLE</p><h2 id="productModalName"></h2><p id="productModalDescription" class="muted"></p><strong id="productModalPrice" class="product-modal-price"></strong><button class="dark-button full" id="productModalAdd">Ajouter au panier</button></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
